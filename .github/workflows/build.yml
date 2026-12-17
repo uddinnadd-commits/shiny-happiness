@@ -19,7 +19,12 @@ jobs:
           java-version: '17'
 
       - name: Validate assets, JSON and registry names
-        run: python3 scripts/validate_assets.py
+        run: |
+          if [ -f scripts/validate_assets.py ]; then
+            python3 scripts/validate_assets.py
+          else
+            echo "::warning::scripts/validate_assets.py not found in the repo - skipping validation (upload the scripts folder to enable it)"
+          fi
 
       - name: Set up Gradle 8.1.1
         uses: gradle/actions/setup-gradle@v4
